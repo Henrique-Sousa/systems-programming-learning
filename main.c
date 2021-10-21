@@ -17,21 +17,12 @@ int main() {
 
   init_sdl(&win, &rend, WINDOW_WIDTH, WINDOW_HEIGHT);  
 
-  Sprite* mario = createSprite("resources/smb_mario_sheet.png", &rend);
-
-  SDL_Rect dst;
-  SDL_Rect clip;
-
   int initialFrame = 200;
-  clip.w = 24;
-  clip.h = 24;
-  clip.x = initialFrame;
-  clip.y = 0;
 
-  dst.w = clip.w * 2;
-  dst.h = clip.h * 2;
-  dst.x = 0;
-  dst.y = WINDOW_HEIGHT - dst.h;
+  Sprite* mario = createSprite("resources/smb_mario_sheet.png", initialFrame, 0, 24, 24, &rend);
+
+  int scale = 2;
+  setSpritePosition(mario, scale, 0, WINDOW_HEIGHT - mario->clip.h * scale);
 
   int close_requested = 0;
 
@@ -91,10 +82,10 @@ int main() {
     if (right && !left) {
       if ((frame_counter % 5) == 0) {
         frame_counter = 0;
-        if (clip.x > initialFrame + 64) {
-          clip.x = initialFrame;
+        if (mario->clip.x > initialFrame + 64) {
+          mario->clip.x = initialFrame;
         } else {
-          clip.x += 32;
+          mario->clip.x += 32;
         }
       }
       x_vel = SPEED;
@@ -102,10 +93,10 @@ int main() {
     }
     if (left && !right) x_vel = -SPEED;
 
-    dst.x += (int) (x_vel);
+    mario->dst.x += (int) (x_vel);
 
     SDL_RenderClear(rend);
-    SDL_RenderCopy(rend, mario->tile, &clip, &dst);
+    SDL_RenderCopy(rend, mario->tile, &mario->clip, &mario->dst);
 
     SDL_RenderPresent(rend);
 
