@@ -1,7 +1,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 
-#include <stdio.h>
+#include "sprite.h"
 
 #define WINDOW_WIDTH 640
 #define WINDOW_HEIGHT 480
@@ -17,9 +17,7 @@ int main() {
 
   init_sdl(&win, &rend, WINDOW_WIDTH, WINDOW_HEIGHT);  
 
-  SDL_Surface* surface = IMG_Load("resources/smb_mario_sheet.png");
-  SDL_Texture* tex = SDL_CreateTextureFromSurface(rend, surface);
-  SDL_FreeSurface(surface);
+  Sprite* mario = createSprite("resources/smb_mario_sheet.png", &rend);
 
   SDL_Rect dst;
   SDL_Rect clip;
@@ -68,6 +66,8 @@ int main() {
             case SDL_SCANCODE_LEFT:
               left = 1;
               break;
+            default:
+              break;
           }
           break;
         case SDL_KEYUP:
@@ -78,7 +78,11 @@ int main() {
             case SDL_SCANCODE_LEFT:
               left = 0;
               break;
+            default:
+              break;
           }
+          break;
+        default:
           break;
       }
     }
@@ -101,13 +105,7 @@ int main() {
     dst.x += (int) (x_vel);
 
     SDL_RenderClear(rend);
-    SDL_RenderCopy(rend, tex, &clip, &dst);
-
-    /*
-    SDL_Rect dois = {.x = 10, .y = 10, .w = 32, .h = 32};
-    SDL_Rect clip2 = {.x = 200, .y = 0, .w = 24, .h = 24 };  
-    SDL_RenderCopy(rend, tex, &clip2, &dois);
-    */
+    SDL_RenderCopy(rend, mario->tile, &clip, &dst);
 
     SDL_RenderPresent(rend);
 
@@ -118,7 +116,7 @@ int main() {
 
   }
 
-  SDL_DestroyTexture(tex);
+  free(mario);
   SDL_DestroyRenderer(rend);
   SDL_DestroyWindow(win);
   SDL_Quit();
