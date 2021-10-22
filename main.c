@@ -14,15 +14,15 @@ int main() {
 
   SDL_Window* win = NULL;
   SDL_Renderer* rend = NULL;
-
   init_sdl(&win, &rend, WINDOW_WIDTH, WINDOW_HEIGHT);  
 
   int initialFrame = 200;
 
-  Sprite* mario = createSprite("resources/smb_mario_sheet.png", initialFrame, 0, 24, 24, &rend);
+  SDL_Rect rect = { .x = initialFrame, .y = 0, .w = 24, .h = 16 }; 
+  float scale = 2;
+  Sprite* mario = createSprite("resources/smb_mario_sheet.png", rect, scale, &rend);
 
-  int scale = 2;
-  setSpritePosition(mario, scale, 0, WINDOW_HEIGHT - mario->clip.h * scale);
+  setSpritePosition(mario, 0, WINDOW_HEIGHT - mario->clip.h * mario->scale);
 
   int close_requested = 0;
 
@@ -93,10 +93,17 @@ int main() {
     }
     if (left && !right) x_vel = -SPEED;
 
-    mario->dst.x += (int) (x_vel);
+    if (!left && !right) mario->clip.x = initialFrame;
+
+    setSpritePosition(
+        mario,
+        mario->dst.x += (int) (x_vel),
+        WINDOW_HEIGHT - mario->clip.h * mario->scale
+    );
 
     SDL_RenderClear(rend);
-    SDL_RenderCopy(rend, mario->tile, &mario->clip, &mario->dst);
+
+    renderSprite(mario, &rend);
 
     SDL_RenderPresent(rend);
 

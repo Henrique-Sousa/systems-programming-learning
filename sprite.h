@@ -1,11 +1,12 @@
 #include <SDL2/SDL.h>
 
-typedef struct Sprite {
+typedef struct {
   SDL_Texture* tile;
   SDL_Rect clip;
   SDL_Rect dst;
-  int scale;
+  float scale;
 } Sprite;
 
-Sprite* createSprite(char* tile_path, int x, int y, int w, int h, SDL_Renderer** rend);
-void setSpritePosition(Sprite* sprite, int scale, int x, int y);
+Sprite* createSprite(char* tile_path, SDL_Rect rect, float scale, SDL_Renderer** rend);
+void setSpritePosition(Sprite* sprite, int x, int y);
+void renderSprite(Sprite* sprite, SDL_Renderer** rend);
