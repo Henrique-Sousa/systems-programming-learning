@@ -10,6 +10,18 @@ List* newList(int x)
   return p;
 }
 
+void deleteList(List* list)
+{
+  List* currentNode = list;
+
+  while (currentNode != NULL)
+  {
+    List* tmpNode = currentNode;
+    currentNode = currentNode->next;
+    free(tmpNode);
+  }
+}
+
 void listAdd(List* list, int x)
 {
   List* currentNode = list;
@@ -59,7 +71,7 @@ int main()
 
   printf("%d\n", listLength(mylist));
 
-  free(mylist);
+  deleteList(mylist);
 
   return 0;
 }
