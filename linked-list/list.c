@@ -27,20 +27,19 @@ void listAdd(List* list, int x)
 void listPrint(List* list)
 {
   List* currentNode = list;
-  while (currentNode->next != NULL)
+  while (currentNode != NULL)
   {
     printf("%d\n", currentNode->value);
     currentNode = currentNode->next;
   }
-  printf("%d\n", currentNode->value);
 }
 
 int listLength(List* list)
 {
-  int len = 1;
+  int len = 0;
   List* currentNode = list;
 
-  while (currentNode->next != NULL)
+  while (currentNode != NULL)
   {
     currentNode = currentNode->next;
     len++;
