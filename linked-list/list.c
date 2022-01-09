@@ -59,5 +59,8 @@ int main()
   listPrint(mylist);
 
   printf("%d\n", listLength(mylist));
+
+  free(mylist);
+
   return 0;
 }
