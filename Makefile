@@ -1,11 +1,15 @@
-CC = g++
+CC := g++
 
-sum: sum.cpp 
+EXECS := sum sum2
+
+all: $(EXECS)
+
+$(EXECS): %: %.cpp
 
 %.o: %.cpp
 	$(CC) $^ -o $@
 
 clean:
-	$(RM) sum
+	$(RM) $(EXECS) 
 
-.PHONY: clean
+.PHONY: all clean
