@@ -21,7 +21,7 @@ class Quadrilateral : public Shape {
     const double getSide3() const { return side3; }
     const double getSide4() const { return side4; }
 
-    virtual const double area() const = 0;
+    virtual const double area() const override = 0;
     const double perimeter() const override { return side1 + side2 + side3 + side4; }
 };
 
